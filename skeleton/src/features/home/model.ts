@@ -4,5 +4,5 @@ export interface WelcomeMessage {
 }
 
 export interface WelcomeRepository {
-  load(): Promise<WelcomeMessage>;
+  load(operationId?: string, parentSpan?: string): Promise<WelcomeMessage>;
 }

@@ -42,6 +42,12 @@ describe("welcome repositories", () => {
     });
   });
 
+  it("uses the page operation ID for a request without a global session", async () => {
+    const http = new StubHttpClient({ title: "Remote", body: "Ready" });
+    const repository = new RemoteWelcomeRepository(http);
+    await repository.load("a".repeat(32));
+    expect(http.lastRequest?.headers?.["X-Koi-Trace"]).toBe("a".repeat(32));
+  });
   it.each([
     null,
     "wrong",

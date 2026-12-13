@@ -102,3 +102,7 @@ never edited by hand.
 `.agent/skills/index.yaml` is the routing catalog.
 `.agent/skills/<skill-id>/SKILL.md` is the only authoritative workflow for that
 task. `CLAUDE.md`, Copilot instructions, and Cursor rules are bridges only.
+
+## 性能诊断入口
+
+卡顿、延迟、内存增长或回归验证时读取 `.agent/skills/performance-review/SKILL.md`。本地脚本和平台测量分别判定。

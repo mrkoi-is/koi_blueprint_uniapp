@@ -1,12 +1,21 @@
 <script setup lang="ts">
-import { onLaunch } from "@dcloudio/uni-app";
+import { appServices } from "./bootstrap/container";
+import { onHide, onLaunch, onShow } from "@dcloudio/uni-app";
 
 import { useAppStore } from "./stores/app.store";
 
 const appStore = useAppStore();
+const launch = appServices.perf.begin("app.launch");
+onShow(() => appServices.perf.observe("app.show", 0));
+onHide(() => {
+  appServices.perf.observe("app.hide", 0);
+  void appServices.perf.flush();
+  void appServices.history.flush();
+});
 
 onLaunch(() => {
   appStore.markLaunched();
+  launch.finish();
 });
 </script>
 

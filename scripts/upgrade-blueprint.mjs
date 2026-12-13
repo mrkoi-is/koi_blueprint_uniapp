@@ -19,6 +19,24 @@ import {
 
 import { getBlueprintStatus } from "./blueprint-status.mjs";
 
+if (process.argv[2] === "--performance-upgrade") {
+  const tool = path.resolve(
+    import.meta.dirname,
+    "..",
+    "skeleton",
+    "scripts",
+    "performance",
+    "migrate.py",
+  );
+  const result = spawnSync(
+    process.env.PYTHON || (process.platform === "win32" ? "python" : "python3"),
+    ["-B", tool, ...process.argv.slice(3)],
+    { stdio: ["ignore", "inherit", "inherit"] },
+  );
+  if (result.error) console.error(result.error.message);
+  process.exit(result.status ?? 2);
+}
+
 const blueprint = path.resolve(import.meta.dirname, "..");
 
 function run(cwd, command, args, options = {}) {

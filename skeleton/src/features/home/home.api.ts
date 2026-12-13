@@ -19,9 +19,20 @@ function isWelcomeDto(value: unknown): value is WelcomeDto {
 export class RemoteWelcomeRepository implements WelcomeRepository {
   constructor(private readonly http: HttpClient) {}
 
-  async load(): Promise<WelcomeMessage> {
+  async load(
+    operationId?: string,
+    parentSpan?: string,
+  ): Promise<WelcomeMessage> {
     const response = await this.http.request({
       path: "/welcome",
+      ...(operationId
+        ? {
+            headers: {
+              "X-Koi-Trace": operationId,
+              ...(parentSpan ? { "X-Koi-Parent": parentSpan } : {}),
+            },
+          }
+        : {}),
     });
 
     if (!isWelcomeDto(response)) {

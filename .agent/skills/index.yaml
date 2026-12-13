@@ -31,6 +31,17 @@ default_flow:
   - "run npm run build:h5"
   - "run npm run build:mp-weixin"
 routing:
+  - skill: "performance-review"
+    keywords:
+      [
+        "performance",
+        "latency",
+        "profiling",
+        "性能",
+        "卡顿",
+        "越用越慢",
+        "内存增长",
+      ]
   - skill: "author-agent-docs"
     keywords:
       [
@@ -111,6 +122,9 @@ routing:
         "边界",
       ]
 skills:
+  - id: "performance-review"
+    entry: ".agent/skills/performance-review/SKILL.md"
+    description: "定位卡顿、响应慢、内存增长和吞吐退化，检查真实负载、根因、性能基线与回退。"
   - id: "author-agent-docs"
     entry: ".agent/skills/author-agent-docs/SKILL.md"
     description: "Write a project spec, implementation brief, acceptance handoff, or reusable project Skill grounded in repository evidence."

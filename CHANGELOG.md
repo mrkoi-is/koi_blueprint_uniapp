@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- 新增 H5 与微信平台性能能力检测、本地诊断和可回退的性能升级入口。
+
 ## [0.1.0] - 2026-07-27
 
 ### Added

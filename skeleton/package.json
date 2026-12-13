@@ -21,6 +21,8 @@
     "lint": "eslint . --max-warnings 0",
     "format": "prettier --write . --ignore-unknown",
     "format:check": "prettier --check . --ignore-unknown",
+    "performance": "python3 -B scripts/performance/check.py",
+    "pretest": "npm run performance",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",

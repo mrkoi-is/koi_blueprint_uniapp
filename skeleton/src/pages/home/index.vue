@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { onLoad } from "@dcloudio/uni-app";
-import { reactive } from "vue";
+import { onShow, onHide, onLoad, onUnload } from "@dcloudio/uni-app";
+import { nextTick, reactive } from "vue";
 
 import { appServices } from "../../bootstrap/container";
+import { PageGeneration } from "../../features/home/public";
 import HomeState from "../../features/home/components/HomeState.vue";
 
 interface HomeViewState {
@@ -19,15 +20,35 @@ const state = reactive<HomeViewState>({
   title: "",
 });
 
+const generation = new PageGeneration();
+onShow(() => appServices.perf.observe("home.show", 0));
+onHide(() => appServices.perf.observe("home.hide", 0));
+onUnload(() => {
+  generation.unload();
+  appServices.perf.observe("home.unload", 0);
+});
 async function loadHome(): Promise<void> {
+  const current = generation.start();
+  if (!current()) return;
+  const trace = appServices.perf.begin("home.load");
   state.errorMessage = "";
   state.status = "loading";
 
-  const result = await appServices.home.load.execute();
+  const result = await appServices.home.load.execute(trace.id, trace.span);
+  if (!current()) {
+    trace.finish("cancelled");
+    return;
+  }
+  trace.finish(result.status === "ready" ? "ok" : "failed");
   if (result.status === "ready") {
+    const update = appServices.perf.begin("home.apply", trace.id, trace.span);
+    appServices.perf.viewUpdate(result.welcome.title, result.welcome.body);
     state.body = result.welcome.body;
     state.status = "ready";
     state.title = result.welcome.title;
+
+    await nextTick();
+    update.finish(current() ? "ok" : "cancelled");
     return;
   }
 
